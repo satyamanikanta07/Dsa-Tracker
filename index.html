@@ -1,0 +1,61 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>DSA Tracker</title>
+  <script>
+    try {
+      var s = JSON.parse(localStorage.getItem('dsa-tracker-v1'));
+      document.documentElement.dataset.theme = (s && s.theme) || (matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light');
+    } catch (e) {}
+  </script>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Geist:wght@400;500;600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <header class="nav">
+    <div class="wrap nav-in">
+      <a class="brand" href="#dashboard">DSA Tracker</a>
+      <nav aria-label="Main">
+        <a href="#dashboard" data-v="dashboard">Dashboard</a>
+        <a href="#topics" data-v="topics">Topics</a>
+      </nav>
+      <button id="theme" class="ib" type="button"></button>
+    </div>
+  </header>
+
+  <main class="wrap">
+    <section id="view-dashboard"></section>
+    <section id="view-topics" hidden>
+      <div class="page-h"><h1>Topics</h1></div>
+      <div id="topics-list"></div>
+    </section>
+  </main>
+
+  <dialog id="notes" aria-labelledby="n-title">
+    <div class="dh"><h2 id="n-title"></h2><span id="n-diff" class="d"></span></div>
+    <div class="db">
+      <label>Approach / intuition<textarea id="f-approach"></textarea></label>
+      <label>Important observations<textarea id="f-obs"></textarea></label>
+      <label>Time and space complexity<textarea id="f-cx" rows="2"></textarea></label>
+      <label>Mistakes and things to remember<textarea id="f-mistakes"></textarea></label>
+    </div>
+    <div class="df"><span id="n-status">Notes save as you type</span><button id="n-done" class="btn primary" type="button">Done</button></div>
+  </dialog>
+  <footer class="footer">
+  <div class="wrap footer-in">
+    <p><strong>DSA Practice</strong> · Your progress stays on this device.</p>
+    <p>Made by <a href="#" rel="noopener noreferrer"><b>Gudla SatyaManikanta</b></a></p>
+  </div>
+</footer>
+
+  <input type="file" id="imp" accept="application/json,.json" hidden>
+  <div id="toast" role="status" aria-live="polite"></div>
+
+  <script src="data.js"></script>
+  <script src="script.js"></script>
+</body>
+</html>
